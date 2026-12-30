@@ -21,7 +21,6 @@ usage() {
   printf "\n%s\n" "OPTIONS:"
   printf "  %-25s%s\n" "-d, --dest DIR" "Specify theme destination directory (Default: ${DEST_DIR})"
   printf "  %-25s%s\n" "-n, --name NAME" "Specify theme name (Default: ${THEME_NAME})"
-  printf "  %-25s%s\n" "-c, --circle" "Install circle folder version"
   printf "  %-25s%s\n" "-w, --white" "Install white panel icon color version"
   printf "  %-25s%s\n" "-a, --all" "Install all color folder versions"
   printf "  %-25s%s\n" "-red" "Red color folder version"
@@ -29,7 +28,7 @@ usage() {
   printf "  %-25s%s\n" "-purple" "Purple color folder version"
   printf "  %-25s%s\n" "-blue" "Blue color folder version"
   printf "  %-25s%s\n" "-green" "Green color folder version"
-  printf "  %-25s%s\n" "-yellow" "Yellow color folder version"
+  printf "  %-25s%s\n" "-grey" "Grey color folder version"
   printf "  %-25s%s\n" "-orange" "Orange color folder version"
   printf "  %-25s%s\n" "-brown" "Brown color folder version"
   printf "  %-25s%s\n" "-black" "Black color folder version"
@@ -138,19 +137,20 @@ install() {
 while [[ $# -gt 0 ]]; do
   case "${1}" in
     -d|--dest)
-      dest="${2}"
-      if [[ ! -d "${dest}" ]]; then
+      if [[ ! -d "${2}" ]]; then
         echo "ERROR: Destination directory does not exist."
         exit 1
       fi
-      shift 2
+      dest="$(cd "${2}" && pwd)"
+      shift
       ;;
     -n|--name)
+      if [[ -z "${2}" ]]; then
+        echo "ERROR: Missing theme name."
+        exit 1
+      fi
       name="${2}"
-      shift 2
-      ;;
-    -c|--circle)
-      circle='true'
+      shift
       ;;
     -a|--all)
       all="true"
